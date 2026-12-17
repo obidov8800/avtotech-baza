@@ -179,7 +179,8 @@ Keyingi versiyalarni chiqaruvchi yangi serverga ham yuklaydi.
 
 ## 8. Kirgandan keyin
 
-- Har kim o'z parolini almashtirsin: yuqori o'ngdagi ism → **Parolni almashtirish**. Direktor ikki bosqichli kirishni qayta yoqsin.
+- Direktor serverda ikki bosqichli kirishsiz ishlay olmaydi: birinchi kirishda «Kirishni himoyalash» oynasi chiqadi. Telegram bot hali ulanmagan bo'ladi — **Telefon ilovasi (Authenticator)** ni tanlang (Google yoki Microsoft Authenticator) va QR kodni skanerlang. Tiklash kodlarini yozib oling.
+- Har kim o'z parolini almashtirsin: yuqori o'ngdagi ism → **Parolni almashtirish**.
 - Xodimlar bo'limida telefon va emailni kiriting.
 - Mahsulotlar bo'limida dollar kursini, Omborlar bo'limida mas'ul shaxs va telefonni kiriting.
 - Ixtiyoriy: Telegram bot (Sozlamalar), email (Sozlamalar → Email), zaxira boti — `/opt/avtotech/app/server-ornatish/YORIQNOMA.md`.
