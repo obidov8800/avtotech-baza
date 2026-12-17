@@ -67,13 +67,62 @@ journalctl -u avtotech -n 50 --no-pager | grep PostgreSQL
 
 ### A. Domen bilan — HTTPS (tavsiya)
 
-Domenning (masalan, `avtotech.example.uz`) DNS A-yozuvini server IP siga qarating, so'ng:
+Quyida `avtotech.example.uz` o'rniga o'z domeningizni yozing. Alohida domen shart emas: bor domenning subdomeni yetadi (masalan, `avtotech2.ibbo.uz`).
+
+**1. DNS yozuvi.** Domen ro'yxatdan o'tgan joyning boshqaruv panelida (DNS bo'limi) yozuv qo'shing:
+
+| Turi | Nomi (Host) | Qiymati | TTL |
+|---|---|---|---|
+| A | `avtotech` (subdomen; asosiy domen bo'lsa `@`) | yangi server IP si | 300 yoki avtomatik |
+
+Shu nomda boshqa A yoki CNAME yozuvi bo'lsa — o'chiring. Cloudflare ishlatilsa, yozuv **«DNS only»** (kulrang bulut) bo'lsin: proksi (to'q sariq bulut) yoqilsa, ilova ulanmaydi — u faqat Let's Encrypt sertifikatini qabul qiladi.
+
+**2. DNS tarqalganini tekshiring** (bir necha daqiqadan bir necha soatgacha):
+
+```
+getent hosts avtotech.example.uz
+```
+
+Server IP si chiqishi kerak.
+
+**3. Portlar.** Serverda ufw yoqilgan bo'lsa:
+
+```
+ufw allow 80,443/tcp
+```
+
+Hosting panelida tashqi firewall bo'lsa, u yerda ham 80 va 443 ochilsin.
+
+**4. HTTPS ni sozlash:**
 
 ```
 bash /opt/avtotech/app/server-ornatish/https-sozlash.sh avtotech.example.uz
 ```
 
+Skript nginx sozlamasini yozadi, Let's Encrypt sertifikatini oladi (certbot email so'raydi va shartlarga rozilik so'raydi — `Y`), `.env` ga `PUBLIC_URL=https://avtotech.example.uz` yozadi va xizmatni qayta ishga tushiradi. Oxirida «Tayyor: https://avtotech.example.uz ishlayapti» chiqadi.
+
+**5. Tekshirish:**
+
+```
+curl -s https://avtotech.example.uz/health
+certbot renew --dry-run
+```
+
+Birinchisi `{"ok":true,"name":"AVTO TECH",...}` qaytaradi. Ikkinchisi sertifikat o'zi yangilanishini tekshiradi (Let's Encrypt sertifikati 90 kunlik, certbot uni o'zi yangilaydi).
+
+Avval 5-B (IP) sozlangan bo'lsa, uni o'chiring:
+
+```
+rm -f /etc/nginx/sites-enabled/avtotech-ip.conf && nginx -t && systemctl reload nginx
+```
+
 Ilovadagi manzil: `https://avtotech.example.uz`
+
+### A2. Hozirgi domenni (`avtotech.ibbo.uz`) yangi serverga o'tkazish
+
+`avtotech.ibbo.uz` ning A-yozuvi yangi server IP siga burilsa, ilovalarda hech narsa o'zgartirilmaydi — hamma kompyuter (va yangi o'rnatilganlari ham) o'zi yangi serverga ulanadi. So'ng A bo'limidagi 2–5-qadamlar `avtotech.ibbo.uz` bilan bajariladi.
+
+> Diqqat: shu daqiqadan hamma ilova yangi serverda ishlaydi, u yerda esa faqat foydalanuvchilar bor — eski serverdagi tovar, mijoz va hujjatlar ko'rinmaydi. Buni faqat butunlay yangi serverga o'tilganda qiling. Avval eski serverdagi oflayn navbatlar yuborilgan bo'lsin.
 
 ### B. Faqat IP bilan — http
 
@@ -93,7 +142,9 @@ Ilovadagi manzil: `http://<server-ip>`
 
 ## 6. Ilovalarni yangi serverga yo'naltirish
 
-Har bir kompyuterda:
+5-A2 (hozirgi domen) tanlangan bo'lsa — bu qadam kerak emas.
+
+**Ishlab turgan ilova** — har bir kompyuterda:
 
 1. Oflayn navbatda yuborilmagan amal qolmaganini tekshiring (Sozlamalar → Aloqa va integratsiya).
 2. **Sozlamalar → Aloqa va integratsiya → Server manzili → O'zgartirish**.
@@ -101,6 +152,15 @@ Har bir kompyuterda:
 4. Kirish oynasida o'z loginingiz va vaqtinchalik parol bilan kiring.
 
 Eski serverning oflayn ma'lumoti yangisi bilan aralashmaydi.
+
+**Yangi kompyuter** (ilova hali ochilmagan). O'rnatilgan ilova sukut bo'yicha `https://avtotech.ibbo.uz` ga ulanadi. Yangi serverga ulanishi uchun ilovani birinchi ochishdan **oldin** PowerShell'da (manzilni o'zingiznikiga almashtiring):
+
+```
+New-Item -ItemType Directory -Force "$env:APPDATA\AvtoTechOmbor" | Out-Null
+Set-Content -Encoding ascii "$env:APPDATA\AvtoTechOmbor\server.json" '{"mode":"server","url":"https://avtotech.example.uz"}'
+```
+
+So'ng ilovani oching — kirish oynasi yangi serverga ulanadi.
 
 ## 7. Ilova yangilanishlari
 
@@ -112,6 +172,8 @@ curl -fO https://avtotech.ibbo.uz/update/latest.json
 curl -fO https://avtotech.ibbo.uz/update/$(node -p "require('./latest.json').file")
 chmod 644 /opt/avtotech/updates/*
 ```
+
+5-A2 (hozirgi domenni o'tkazish) tanlansa, bu qadamni DNS yozuvini burishdan **oldin** bajaring — keyin `avtotech.ibbo.uz` yangi serverning o'ziga olib boradi.
 
 Keyingi versiyalarni chiqaruvchi yangi serverga ham yuklaydi.
 
