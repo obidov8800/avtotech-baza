@@ -1,42 +1,130 @@
-# AVTO TECH — boshlang'ich baza (faqat foydalanuvchilar)
+# AVTO TECH — yangi serverga o'rnatish (baza bilan)
 
-Yangi AVTO TECH serveri uchun tayyor baza. Ichida faqat dasturga kiradigan foydalanuvchilar va ular bog'langan narsalar bor.
+Bu omborda yangi server uchun hamma narsa bor:
 
-## Ichida nima bor
-
-| Fayl | Ichida |
+| Papka / fayl | Nima |
 |---|---|
-| `data/users.json` | 5 ta foydalanuvchi: Obidov (direktor), Kamoldin va Oybek (agent), Ombor va Kassir (omborchi) — login, ism, rol, ombor, hudud, ruxsatlar |
-| `data/inventory.json` | Rollar (Direktor, Omborchi, Katta agent, Kichik agent, Kassir), 4 ta ombor (faqat nomi), 2 ta hudud, dasturning standart sozlamalari |
+| `ornatish/` | Backend (server dasturi) 2.51.0 va uni o'rnatuvchi `ornatish.sh` |
+| `data/` | Boshlang'ich baza: faqat foydalanuvchilar (5 ta), rollar, omborlar nomi, hududlar |
+| `nginx-ip.conf` | Domensiz, faqat IP bilan ishlash uchun nginx sozlamasi |
 
-## Ichida nima yo'q
+Bazada tovar, mijoz, kirim, sotuv, qarz yo'q. Parollar, telefon, email va kalitlar ham yo'q. Foydalanuvchilarning vaqtinchalik parollari egasida alohida turadi.
 
-- Tovarlar, mijozlar, kirim, sotuv, qarzlar, to'lovlar, xodimlar, amallar tarixi — hammasi bo'sh.
-- Haqiqiy parollar, ikki bosqichli kirish sirlari, telefon va email, server kalitlari.
+**Ma'lumot qayerda saqlanadi.** Asosiy ma'lumot serverdagi shifrlangan fayllarda (`/opt/avtotech/data`). PostgreSQL qo'shimcha nusxa: har bir o'zgarish unga ham yoziladi. O'rnatuvchi PostgreSQL bazasini o'zi yaratadi va ulaydi.
 
-Har bir foydalanuvchiga yangi vaqtinchalik parol berilgan. Parollar bu yerda yo'q — ular egasida alohida turadi.
+**Server:** Ubuntu 22.04+ yoki Debian 11+, root; kamida 2 GB xotira, 20 GB disk; 22 va 80 portlar ochiq (domen bo'lsa 443 ham).
 
-## Serverga qo'yish
+Hamma buyruq serverda, root nomidan, tartib bilan beriladi.
 
-Bu baza **yangi (bo'sh) serverga** qo'yiladi. Ishlab turgan serverga qo'ysangiz, undagi ma'lumot o'chadi.
+## 1. Kerakli dasturlar
 
-1. Serverga AVTO TECH backendini o'rnating (`server-ornatish/ORNATISH.md`, 1–2-qadamlar). Xizmatni hali **ishga tushirmang**.
-2. Bazani serverga ko'chiring (o'z kompyuteringizdan):
-   ```
-   scp data/users.json data/inventory.json root@<server-ip>:/opt/avtotech/data/
-   ```
-3. Serverda:
-   ```
-   chown avtotech:avtotech /opt/avtotech/data/users.json /opt/avtotech/data/inventory.json
-   chmod 600 /opt/avtotech/data/users.json /opt/avtotech/data/inventory.json
-   systemctl start avtotech
-   bash /opt/avtotech/app/server-ornatish/tekshir.sh
-   ```
-   Birinchi ishga tushishda server fayllarni o'zi shifrlaydi va PostgreSQL bazasini shu ma'lumot bilan to'ldiradi.
-4. Ilovada server manzilini kiriting va direktor (`Obidov`) bilan vaqtinchalik parolda kiring.
+```
+apt update
+apt install -y git curl tar ca-certificates postgresql postgresql-client nginx certbot python3-certbot-nginx
+curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+apt install -y nodejs
+systemctl enable --now postgresql nginx
+timedatectl set-ntp true
+```
 
-## Kirgandan keyin
+## 2. Backend va PostgreSQL
 
-- Har bir foydalanuvchi o‘z parolini o‘zgartirsin: yuqori o‘ngdagi ism → **Parolni almashtirish**. Direktor ikki bosqichli kirishni qayta yoqsin.
-- Xodimlar bo'limida telefon va emailni qayta kiriting (parolni email orqali tiklash uchun kerak).
-- Mahsulotlar bo'limida dollar kursini kiriting; Omborlar bo'limida mas'ul shaxs va telefonni to'ldiring.
+```
+git clone https://github.com/obidov8800/avtotech-baza.git /root/avtotech-baza
+bash /root/avtotech-baza/ornatish/ornatish.sh
+```
+
+Oxirida **«TAYYOR»** chiqadi. Skript xizmat foydalanuvchisini, `/opt/avtotech` papkalarini, kutubxonalarni, shifrlash kalitini, PostgreSQL bazasini (`avtotech`) va systemd xizmatini o'zi qiladi. Xizmat hali ishga tushmaydi.
+
+«XATO» chiqsa — yonida nima yetishmasligi yozilgan. Tuzatib, o'sha buyruqni qayta bering.
+
+## 3. Bazani joylash
+
+Xizmat **birinchi marta ishga tushishidan oldin**:
+
+```
+install -o avtotech -g avtotech -m 600 /root/avtotech-baza/data/users.json /root/avtotech-baza/data/inventory.json /opt/avtotech/data/
+```
+
+## 4. Ishga tushirish va tekshirish
+
+```
+systemctl start avtotech
+bash /opt/avtotech/app/server-ornatish/tekshir.sh
+```
+
+`[XATO]` qolmasligi kerak (`[--]` — hali qilinmagan ixtiyoriy qadamlar). Birinchi ishga tushishda server baza fayllarini shifrlaydi va PostgreSQL'ni shu ma'lumot bilan to'ldiradi.
+
+PostgreSQL ulanganini ko'rish:
+
+```
+journalctl -u avtotech -n 50 --no-pager | grep PostgreSQL
+```
+
+«PostgreSQL: yoqilgan» chiqishi kerak.
+
+## 5. Tashqaridan kirish
+
+### A. Domen bilan — HTTPS (tavsiya)
+
+Domenning (masalan, `avtotech.example.uz`) DNS A-yozuvini server IP siga qarating, so'ng:
+
+```
+bash /opt/avtotech/app/server-ornatish/https-sozlash.sh avtotech.example.uz
+```
+
+Ilovadagi manzil: `https://avtotech.example.uz`
+
+### B. Faqat IP bilan — http
+
+```
+rm -f /etc/nginx/sites-enabled/default
+cp /root/avtotech-baza/nginx-ip.conf /etc/nginx/sites-available/avtotech-ip.conf
+ln -sf /etc/nginx/sites-available/avtotech-ip.conf /etc/nginx/sites-enabled/avtotech-ip.conf
+nginx -t && systemctl reload nginx
+sed -i 's#^PUBLIC_URL=.*##' /opt/avtotech/app/server/.env && echo "PUBLIC_URL=http://<server-ip>" >> /opt/avtotech/app/server/.env
+systemctl restart avtotech
+curl -s http://<server-ip>/health
+```
+
+Ilovadagi manzil: `http://<server-ip>`
+
+> http da parollar va ma'lumot shifrlanmay boradi. Faqat vaqtincha ishlating; domen olishingiz bilan 5-A ga o'ting.
+
+## 6. Ilovalarni yangi serverga yo'naltirish
+
+Har bir kompyuterda:
+
+1. Oflayn navbatda yuborilmagan amal qolmaganini tekshiring (Sozlamalar → Aloqa va integratsiya).
+2. **Sozlamalar → Aloqa va integratsiya → Server manzili → O'zgartirish**.
+3. Yangi manzilni kiriting (5-A yoki 5-B dagi). Ilova u yerda AVTO TECH serveri borligini tekshiradi va qayta ochiladi.
+4. Kirish oynasida o'z loginingiz va vaqtinchalik parol bilan kiring.
+
+Eski serverning oflayn ma'lumoti yangisi bilan aralashmaydi.
+
+## 7. Ilova yangilanishlari
+
+Ilova yangilanishni o'zi ulangan serverdan oladi. Yangi serverga hozirgi versiyani ko'chiring:
+
+```
+cd /opt/avtotech/updates
+curl -fO https://avtotech.ibbo.uz/update/latest.json
+curl -fO https://avtotech.ibbo.uz/update/$(node -p "require('./latest.json').file")
+chmod 644 /opt/avtotech/updates/*
+```
+
+Keyingi versiyalarni chiqaruvchi yangi serverga ham yuklaydi.
+
+## 8. Kirgandan keyin
+
+- Har kim o'z parolini almashtirsin: yuqori o'ngdagi ism → **Parolni almashtirish**. Direktor ikki bosqichli kirishni qayta yoqsin.
+- Xodimlar bo'limida telefon va emailni kiriting.
+- Mahsulotlar bo'limida dollar kursini, Omborlar bo'limida mas'ul shaxs va telefonni kiriting.
+- Ixtiyoriy: Telegram bot (Sozlamalar), email (Sozlamalar → Email), zaxira boti — `/opt/avtotech/app/server-ornatish/YORIQNOMA.md`.
+
+## Nosozlik bo'lsa
+
+- `systemctl status avtotech` · `journalctl -u avtotech -n 50 --no-pager`
+- `bash /opt/avtotech/app/server-ornatish/tekshir.sh`
+- Qayerda nima: kod — `/opt/avtotech/app`; ma'lumot — `/opt/avtotech/data`; zaxiralar — `/opt/avtotech/backups`; sozlama — `/opt/avtotech/app/server/.env`; kalitlar — `/etc/avtotech/`.
+- `/etc/avtotech/data.key` ni saqlab qo'ying: usiz ma'lumot fayllari ochilmaydi.
