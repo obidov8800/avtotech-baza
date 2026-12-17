@@ -4,7 +4,7 @@ Bu omborda yangi server uchun hamma narsa bor:
 
 | Papka / fayl | Nima |
 |---|---|
-| `ornatish/` | Backend (server dasturi) 2.51.0 va uni o'rnatuvchi `ornatish.sh` |
+| `ornatish/` | Backend (server dasturi) 2.52.0 va uni o'rnatuvchi `ornatish.sh` |
 | `data/` | Boshlang'ich baza: faqat foydalanuvchilar (5 ta), rollar, omborlar nomi, hududlar |
 | `nginx-ip.conf` | Domensiz, faqat IP bilan ishlash uchun nginx sozlamasi |
 
@@ -144,7 +144,14 @@ Ilovadagi manzil: `http://<server-ip>`
 
 5-A2 (hozirgi domen) tanlangan bo'lsa — bu qadam kerak emas.
 
-**Ishlab turgan ilova** — har bir kompyuterda:
+**Hammasini bir yo'la (2.52.0 dan, tavsiya).** Avval 7-qadamni (yangilanishlarni ko'chirish) bajaring. So'ng direktor eski serverdagi ilovada:
+
+1. **Sozlamalar → Aloqa va integratsiya → Saqlangan serverlar → Ro'yxat**: eski va yangi serverni nomi bilan qo'shing (masalan, "AvtoTech (asosiy)" — yangi manzil, "Aylim (sinov)" — eskisi, "Sinov serveri" belgisi bilan).
+2. **Almashtirish** → yangi server → **O'tish** → **Hamma uchun** → direktor paroli.
+
+Eski server hamma ilovalarga yangi manzilni aytadi: ochiq ilovalar navbatdagi amallarini eski serverga yuborib, bir necha soniyada o'zi o'tadi; o'chiq kompyuterlar — yoqilganda. Xodimlar yangi serverdagi login va vaqtinchalik parol bilan kiradi. Eski server ishlab turishi kerak (hamma o'tguncha). Yo'naltirish holati va **Bekor qilish** — eski serverda, shu sozlamada. **Faqat men uchun** tanlansa — faqat direktorning kompyuteri o'tadi (sinab ko'rish uchun). Ilovalar 2.52.0 yoki yangiroq bo'lishi kerak (eski versiyalar avval yangilanadi).
+
+**Qo'lda** — har bir kompyuterda:
 
 1. Oflayn navbatda yuborilmagan amal qolmaganini tekshiring (Sozlamalar → Aloqa va integratsiya).
 2. **Sozlamalar → Aloqa va integratsiya → Server manzili → O'zgartirish**.
