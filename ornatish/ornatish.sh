@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AVTO TECH backend 2.55.0 (to'plam 2026-12-18) — serverga o'rnatish yoki yangilash. Root nomidan, to'plam ochilgan papkada:
+# AVTO TECH backend 2.56.0 (to'plam 2026-12-18) — serverga o'rnatish yoki yangilash. Root nomidan, to'plam ochilgan papkada:
 #   sudo bash ornatish.sh
 # Birinchi marta: talablarni tekshiradi, xizmat foydalanuvchisi, papkalar, kutubxonalar, sozlama (.env), ma'lumot kaliti, systemd
 # xizmati va PostgreSQL bazasini tayyorlaydi. Xizmatni ISHGA TUSHIRMAYDI — keyingi qadam ORNATISH.md da (3-qadam).
@@ -25,7 +25,7 @@ if [ ! -f "$D/app/server/server.cjs" ]; then
   command -v psql >/dev/null 2>&1 || die "PostgreSQL o'rnatilmagan: apt install -y postgresql postgresql-client"
   command -v pg_dump >/dev/null 2>&1 || die "pg_dump yo'q: apt install -y postgresql-client"
   systemctl is-active --quiet postgresql || die "PostgreSQL ishlamayapti: systemctl enable --now postgresql"
-  echo "== AVTO TECH 2.55.0: birinchi o'rnatish ($D) =="
+  echo "== AVTO TECH 2.56.0: birinchi o'rnatish ($D) =="
   mkdir -p "$D" && touch "$MARK"
   SRC=$(mktemp /tmp/avtotech-backend.XXXXXX)
   cp "$HERE/backend.tgz" "$SRC"
@@ -66,7 +66,7 @@ elif [ ! -e "$MARK" ]; then
     echo "Keyingi qadam (ORNATISH.md, 3-qadam): systemctl start avtotech"
     exit 0
   fi
-  echo "== AVTO TECH 2.55.0: yangilash ($D) =="
+  echo "== AVTO TECH 2.56.0: yangilash ($D) =="
   SRC=$(mktemp /tmp/avtotech-backend.XXXXXX)
   cp "$HERE/backend.tgz" "$SRC"
   (
@@ -92,7 +92,7 @@ echo && systemctl is-active avtotech
 rm -f "$SRC"
   )
   echo
-  echo "Yangilandi: AVTO TECH 2.55.0. Tekshirish: bash $D/app/server-ornatish/tekshir.sh"
+  echo "Yangilandi: AVTO TECH 2.56.0. Tekshirish: bash $D/app/server-ornatish/tekshir.sh"
   exit 0
 fi
 
@@ -102,7 +102,7 @@ systemctl enable avtotech >/dev/null 2>&1 || true
 AVTOTECH_DIR="$D" bash "$D/app/server-ornatish/postgres-sozlash.sh"
 rm -f "$MARK"
 echo
-echo "TAYYOR: AVTO TECH 2.55.0 o'rnatildi ($D). Xizmat hali ishga tushirilmagan."
+echo "TAYYOR: AVTO TECH 2.56.0 o'rnatildi ($D). Xizmat hali ishga tushirilmagan."
 echo "Keyingi qadam (ORNATISH.md, 3-qadam):"
 echo "  systemctl start avtotech"
 echo "  bash $D/app/server-ornatish/tekshir.sh"
