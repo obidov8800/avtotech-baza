@@ -206,6 +206,23 @@ curl -s http://127.0.0.1:8790/health
 
 Oxirgi buyruq `"version":"2.55.0"` ni ko'rsatishi kerak. So'ng 7-qadamdagi buyruqlarni qayta bering — ilovalarning yangilanish fayli ham yangi serverga tushadi.
 
+### Avtomatik yangilanish (har 4 soatda)
+
+Bir marta yoqiladi, keyin server yangi versiyani o'zi tekshiradi va o'rnatadi (Toshkent vaqti bilan 02:30, 06:30, 10:30, 14:30, 18:30, 22:30):
+
+```
+bash /root/avtotech-baza/ornatish/avto-yangilash.sh yoqish
+bash /root/avtotech-baza/ornatish/avto-yangilash.sh --quruq
+```
+
+Ikkinchi buyruq faqat tekshiradi (hech narsani o'zgartirmaydi) va nima qilinishini aytadi.
+
+Har safar skript shu omborni yangilaydi. Backend yangi bo'lsa — avval ma'lumot nusxasini oladi (`/root/avtotech-yangilash-zaxira`, oxirgi 7 tasi), so'ng yangilaydi; yangi versiya ishga tushmasa, eskisiga o'zi qaytadi. Keyin ilova yangilanishini (o'rnatuvchi) ko'chiradi — faqat backend o'sha versiyaga yetgan bo'lsa, fayl SHA-512 bilan tekshiriladi. Yangilanish paytida server bir necha soniya qayta ishga tushadi: ilovalar bu vaqtda amallarni navbatga yozib, keyin o'zi yuboradi.
+
+- Holat va jurnal: `bash /root/avtotech-baza/ornatish/avto-yangilash.sh holat`
+- Hozir yangilash: `bash /root/avtotech-baza/ornatish/avto-yangilash.sh`
+- O'chirish: `bash /root/avtotech-baza/ornatish/avto-yangilash.sh ochirish`
+
 Ilovadagi **Saqlangan serverlar** ro'yxati har kompyuterning o'zida turadi — yangi server unga o'zi qo'shilmaydi. Direktor uni 6-qadamdagidek nomi va manzili bilan qo'shadi.
 
 ## Nosozlik bo'lsa
