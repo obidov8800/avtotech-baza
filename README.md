@@ -4,7 +4,7 @@ Bu omborda yangi server uchun hamma narsa bor:
 
 | Papka / fayl | Nima |
 |---|---|
-| `ornatish/` | Backend (server dasturi) 2.56.0 va uni o'rnatuvchi `ornatish.sh` |
+| `ornatish/` | Backend (server dasturi) 2.57.0 va uni o'rnatuvchi `ornatish.sh` |
 | `data/` | Boshlang'ich baza: faqat foydalanuvchilar (5 ta), rollar, omborlar nomi, hududlar |
 | `nginx-ip.conf` | Domensiz, faqat IP bilan ishlash uchun nginx sozlamasi |
 
@@ -194,7 +194,7 @@ Keyingi versiyalarni chiqaruvchi yangi serverga ham yuklaydi.
 
 ## 9. Server allaqachon o'rnatilgan bo'lsa — yangilash
 
-Backend va ilova bir xil versiyada bo'lishi kerak: ilovalar o'zi yangilanadi (hozir 2.56.0), server esa faqat shu buyruqlar bilan. Ma'lumot, parollar va sozlamalar saqlanadi. **3-qadamni (bazani joylash) qayta bajarmang** — u foydalanuvchilarni boshlang'ich holatga qaytaradi.
+Backend va ilova bir xil versiyada bo'lishi kerak: ilovalar o'zi yangilanadi (hozir 2.57.0), server esa faqat shu buyruqlar bilan. Ma'lumot, parollar va sozlamalar saqlanadi. **3-qadamni (bazani joylash) qayta bajarmang** — u foydalanuvchilarni boshlang'ich holatga qaytaradi.
 
 ```
 tar -czf /root/avtotech-zaxira-$(date +%F-%H%M).tgz -C /opt/avtotech data
@@ -204,7 +204,7 @@ bash /opt/avtotech/app/server-ornatish/tekshir.sh
 curl -s http://127.0.0.1:8790/health
 ```
 
-Oxirgi buyruq `"version":"2.56.0"` ni ko'rsatishi kerak. So'ng 7-qadamdagi buyruqlarni qayta bering — ilovalarning yangilanish fayli ham yangi serverga tushadi.
+Oxirgi buyruq `"version":"2.57.0"` ni ko'rsatishi kerak. So'ng 7-qadamdagi buyruqlarni qayta bering — ilovalarning yangilanish fayli ham yangi serverga tushadi.
 
 ### Avtomatik yangilanish (har 4 soatda)
 
