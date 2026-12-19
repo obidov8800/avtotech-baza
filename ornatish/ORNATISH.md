@@ -2,7 +2,7 @@
 
 **Sizda bo'lishi kerak:**
 
-- `avtotech-backend-2.61.0.tgz` — to'liq backend (shu yo'riqnoma ham uning ichida);
+- `avtotech-backend-2.62.0.tgz` — to'liq backend (shu yo'riqnoma ham uning ichida);
 - egasidan alohida olingan ikki narsa: **domen nomi** va **zaxira boti tokeni**.
 
 **Server:** Ubuntu 22.04+ yoki Debian 11+, root; kamida 2 GB xotira va 20 GB disk; tashqaridan 22, 80 va 443 portlar ochiq; domen DNS da shu server IP siga qaratilgan.
@@ -22,12 +22,12 @@ timedatectl set-ntp true
 
 ## 2. Backendni o'rnatish
 
-To'plamni serverga ko'chiring (o'z kompyuteringizdan: `scp avtotech-backend-2.61.0.tgz root@<server-ip>:/root/`), so'ng serverda:
+To'plamni serverga ko'chiring (o'z kompyuteringizdan: `scp avtotech-backend-2.62.0.tgz root@<server-ip>:/root/`), so'ng serverda:
 
 ```
 cd /root
-tar -xzf avtotech-backend-2.61.0.tgz
-bash avtotech-backend-2.61.0/ornatish.sh
+tar -xzf avtotech-backend-2.62.0.tgz
+bash avtotech-backend-2.62.0/ornatish.sh
 ```
 
 Oxirida **«TAYYOR»** chiqadi. Skript hammasini o'zi qiladi: xizmat foydalanuvchisi, `/opt/avtotech` papkalari, kutubxonalar, sozlama, shifrlash kaliti, PostgreSQL bazasi, systemd xizmati.
@@ -70,7 +70,7 @@ Token berilmagan bo'lsa bu qadamni o'tkazib yuboring — egasi keyin o'zi bajara
 2. Server manzili: `https://<domen>`.
 3. `/etc/avtotech/data.key` faylining nusxasi — **xavfsiz yo'l bilan**. Usiz ma'lumot va zaxiralar ochilmaydi; faylni boshqa hech kimga bermang.
 4. To'plamda `egasi-ssh.pub` bo'lsa — egasiga serverga kirish bering (keyingi yangilashlarni o'zi qiladi):
-   `mkdir -p /root/.ssh && cat /root/avtotech-backend-2.61.0/egasi-ssh.pub >> /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys`
+   `mkdir -p /root/.ssh && cat /root/avtotech-backend-2.62.0/egasi-ssh.pub >> /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys`
 
 ## Keyin kerak bo'lsa
 
